@@ -1,0 +1,15 @@
+{
+  "domain": "kef",
+  "name": "KEF",
+  "after_dependencies": ["http", "zeroconf"],
+  "codeowners": ["@EvotecIT", "@PrzemyslawKlys"],
+  "config_flow": true,
+  "documentation": "https://github.com/EvotecIT/homeassistant-kef",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/EvotecIT/homeassistant-kef/issues",
+  "loggers": ["custom_components.kef"],
+  "quality_scale": "bronze",
+  "version": "0.8.49",
+  "zeroconf": ["_airplay._tcp.local."]
+}

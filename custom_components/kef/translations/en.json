@@ -1,0 +1,205 @@
+{
+  "config": {
+    "flow_title": "{title}",
+    "step": {
+      "user": {
+        "title": "Add KEF speaker",
+        "description": "Enter the host or IP address of your KEF speaker. Leave the password blank for first-generation LSX and LS50 Wireless speakers. For newer speakers, enter the speaker's web interface password only if one is configured.{diagnostics}",
+        "data": {
+          "host": "Host or IP address",
+          "password": "Web UI password"
+        }
+      },
+      "confirm": {
+        "title": "Set up {title}",
+        "description": "Do you want to set up {title}? If a password field is shown, leave it blank unless the speaker has a web interface password configured.{diagnostics}",
+        "data": {
+          "password": "Web UI password"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure KEF",
+        "description": "Update the network details for this KEF device.{diagnostics}",
+        "data": {
+          "host": "Host or IP address",
+          "password": "Web UI password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update KEF password",
+        "description": "Enter the web UI password for {title}.{diagnostics}",
+        "data": {
+          "password": "Web UI password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the KEF speaker",
+      "invalid_auth": "The KEF web UI password is invalid",
+      "unsupported": "No supported KEF API was detected"
+    },
+    "abort": {
+      "already_configured": "This KEF speaker is already configured",
+      "reauth_successful": "The KEF password was updated",
+      "reconfigure_successful": "The KEF connection was updated",
+      "unsupported": "This discovered device is not a supported KEF speaker"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "KEF options",
+        "data": {
+          "password": "Web UI password",
+          "scan_interval": "Polling interval",
+          "offline_retry_interval": "Offline retry interval",
+          "legacy_volume_cap": "Home Assistant volume cap",
+          "enable_diagnostics": "Expose diagnostic sensors",
+          "enable_eq_sensors": "Expose EQ read-only sensors (advanced)"
+        },
+        "data_description": {
+          "password": "Only needed when the speaker's web interface is password protected. Leave empty otherwise.",
+          "scan_interval": "How often the speaker is checked while it is online. On newer speakers, changes made in the KEF app or on the speaker arrive right away through the live event queue, and polling is the fallback. Lower is more responsive, higher means less network traffic.",
+          "offline_retry_interval": "How often a speaker that stopped responding is checked again, for example when its power is switched off. A speaker counts as offline after three missed polls in a row. When it powers up, it announces itself on the network and reconnects right away, so this interval only matters if that announcement is missed.",
+          "legacy_volume_cap": "Caps volume changes and unmute commands sent through Home Assistant. 100% leaves the full range available. The speaker and other apps can still change the volume directly.",
+          "enable_diagnostics": "Adds extra sensors for troubleshooting: Wi-Fi signal and network details, speed test results, alarm and timer counts, and raw audio values. Leave off to keep the device page tidy."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "surround_mode": { "name": "SUR: Mode" },
+      "surround_device_connected": { "name": "SUR: {speaker} connected" }
+    },
+    "sensor": {
+      "backend": { "name": "Backend" },
+      "speaker_status": { "name": "Speaker status" },
+      "play_mode": { "name": "Play mode" },
+      "service_id": { "name": "Service ID" },
+      "wifi_signal_level": { "name": "Wi-Fi signal level" },
+      "wifi_ssid": { "name": "Wi-Fi SSID" },
+      "wifi_frequency": { "name": "Wi-Fi frequency" },
+      "wifi_bssid": { "name": "Wi-Fi BSSID" },
+      "network_ping": { "name": "Network ping" },
+      "network_stability": { "name": "Network stability" },
+      "speed_test_status": { "name": "Speed-test status" },
+      "speed_test_average_download": { "name": "Speed-test average download" },
+      "speed_test_current_download": { "name": "Speed-test current download" },
+      "speed_test_packet_loss": { "name": "Speed-test packet loss" },
+      "alert_alarm_count": { "name": "Alarm count" },
+      "alert_timer_count": { "name": "Timer count" },
+      "alert_snooze_time": { "name": "Alert snooze time" },
+      "audio_codec": { "name": "Audio codec" },
+      "audio_virtualizer": { "name": "Audio virtualizer" },
+      "audio_sample_rate": { "name": "Audio sample rate" },
+      "audio_codec_raw": { "name": "Audio codec (raw)" },
+      "audio_source_channels": { "name": "Audio channels (source)" },
+      "audio_playback_channels": { "name": "Audio channels (playback)" },
+      "room_calibration": { "name": "DSP: Room calibration" },
+      "calibration_adjustment": { "name": "DSP: Calibration adjustment" },
+      "surround_master_channel": {
+        "name": "SUR: Master channel",
+        "state": { "left": "Left", "right": "Right" }
+      }
+    },
+    "number": {
+      "balance": { "name": "DSP: Balance" },
+      "treble_amount": { "name": "DSP: Treble amount" },
+      "subwoofer_gain": { "name": "SW: Gain" },
+      "high_pass_frequency": { "name": "SW: High-pass frequency" },
+      "default_volume_global": { "name": "VOL: Startup volume" },
+      "maximum_volume": { "name": "VOL: Maximum volume" },
+      "volume_step": { "name": "VOL: Step" },
+      "fixed_volume_level": { "name": "VOL: Fixed level" },
+      "sub_out_low_pass_frequency": { "name": "SW: Low-pass frequency" },
+      "wireless_rear_gain": { "name": "SUR: Rear volume" },
+      "desk_mode_db": { "name": "DSP: Desk mode attenuation" },
+      "wall_mode_db": { "name": "DSP: Wall mode attenuation" },
+      "source_startup_volume": { "name": "VOL: {source} startup volume" }
+    },
+    "select": {
+      "standby_mode": { "name": "HW: Standby mode (20 min = ECO)" },
+      "legacy_standby_mode": { "name": "HW: Auto-standby time" },
+      "wake_source": { "name": "HW: Second wake-up source (Default = none)" },
+      "master_channel": { "name": "HW: Master channel" },
+      "speaker_channel_order": { "name": "HW: Speaker channel order" },
+      "cable_mode": { "name": "HW: Cable mode" },
+      "bass_extension": { "name": "DSP: Bass extension" },
+      "remote_ir_code": { "name": "IR: Remote code" },
+      "streaming_quality": { "name": "HW: Streaming quality" },
+      "favourite_button": { "name": "IR: Favourite button" },
+      "eq_button_1": { "name": "IR: EQ 1" },
+      "eq_button_2": { "name": "IR: EQ 2" },
+      "subwoofer_polarity": { "name": "SW: Polarity" },
+      "audio_polarity": { "name": "DSP: Audio polarity" },
+      "subwoofer_preset": { "name": "SW: Model preset" },
+      "sound_profile": { "name": "DSP: Sound profile" },
+      "preferred_virtualiser": { "name": "SUR: Preferred virtualiser" },
+      "wireless_rear_mode": { "name": "SUR: Channel layout" }
+    },
+    "text": {
+      "ui_language": { "name": "SYS: UI language" },
+      "speaker_location": { "name": "SYS: Speaker location" }
+    },
+    "switch": {
+      "startup_tone": { "name": "SYS: Startup tone" },
+      "auto_switch_hdmi": { "name": "HW: Auto-switch to HDMI" },
+      "front_led": { "name": "LED: Front" },
+      "standby_led": { "name": "LED: Standby" },
+      "top_panel": { "name": "LED: Top touch panel" },
+      "top_panel_led": { "name": "LED: Top panel" },
+      "top_panel_standby_led": { "name": "LED: Top panel standby" },
+      "usb_charging": { "name": "HW: USB power / KW-1 mode" },
+      "startup_volume": { "name": "VOL: Use startup volume" },
+      "per_input_startup_volume": { "name": "VOL: Per-input startup volumes" },
+      "volume_limit": { "name": "VOL: Limiter" },
+      "subwoofer_wake": { "name": "SW: Wake on startup" },
+      "kw1_wake": { "name": "SW: KW1 wake on startup" },
+      "remote_ir": { "name": "IR: Remote" },
+      "analytics": { "name": "SYS: KEF analytics" },
+      "app_analytics": { "name": "SYS: App analytics" },
+      "desk_mode": { "name": "DSP: Desk mode" },
+      "wall_mode": { "name": "DSP: Wall mode" },
+      "phase_correction": { "name": "DSP: Phase correction" },
+      "high_pass_mode": { "name": "SW: High-pass mode" },
+      "subwoofer": { "name": "SW: Enabled" },
+      "kw1_adapter": { "name": "SW: KW1 adapter" },
+      "sub_enable_stereo": { "name": "SW: Stereo subwoofers" },
+      "auto_detect_placement": { "name": "DSP: Auto-detect placement" },
+      "wall_mounted": { "name": "DSP: Wall mounted" }
+    },
+    "update": {
+      "firmware": { "name": "Firmware" }
+    },
+    "button": {
+      "start_calibration": { "name": "DSP: Start calibration" }
+    }
+  },
+  "exceptions": {
+    "eco_wake_source": {
+      "message": "ECO standby does not support a second wake-up source. Select a non-ECO standby mode before enabling one, or select None as the second wake-up source before enabling ECO."
+    },
+    "unsupported_wake_source": {
+      "message": "This wake-up source is not supported by the speaker. Select an input available on this model."
+    },
+    "authentication_required": {
+      "message": "KEF speaker requires a valid web UI password. Reconfigure the KEF integration and enter the password configured in the speaker web interface."
+    },
+    "command_failed": {
+      "message": "The KEF command failed: {error}"
+    },
+    "not_initialized": {
+      "message": "KEF speaker is not initialized"
+    },
+    "invalid_firmware_target": {
+      "message": "Target must be a KEF firmware update entity"
+    },
+    "entry_not_ready": {
+      "message": "KEF config entry is not ready"
+    },
+    "automatic_placement_enabled": {
+      "message": "Turn off auto-detect placement before changing wall mounted"
+    }
+  }
+}
